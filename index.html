@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>html{touch-action:manipulation;touch-action:pan-x pan-y}</style>
+<script>
+// Suppress native zoom without cancelling game taps, drags or multi-touch input.
+document.addEventListener('gesturestart', e => e.preventDefault(), {capture:true, passive:false});
+document.addEventListener('gesturechange', e => e.preventDefault(), {capture:true, passive:false});
+if (!window.CSS || !CSS.supports || !CSS.supports('touch-action', 'pan-x pan-y')) {
+  document.addEventListener('touchmove', e => {
+    if (e.touches.length > 1 && e.cancelable) e.preventDefault();
+  }, {capture:true, passive:false});
+}
+</script>
 <meta name="theme-color" content="#f3f5fa">
 <link rel="preload" href="./kcwf-i18n.js" as="script">
 <title>한국창작인복지재단</title>
@@ -234,7 +245,7 @@ button:focus-visible{outline:3px solid #e1ae00;outline-offset:3px}
 #interview-pending{font-variant-numeric:tabular-nums;color:#485940;border-color:#a9b5a0}
 #interview-pending[aria-pressed=true]{background:#364d34;color:#fff;border-color:#364d34}
 #interview-pending:disabled,#candidate-prev:disabled,#candidate-next:disabled{opacity:.5;cursor:default}
-#candidate-stage,#candidate-paper{touch-action:pan-y pinch-zoom;cursor:grab}
+#candidate-stage,#candidate-paper{touch-action:pan-y;cursor:grab}
 #candidate-stage:active,#candidate-paper:active{cursor:grabbing}
 .int-stage-count{position:absolute;top:20px;left:24px;display:flex;gap:8px;align-items:center;color:#6c7468;font-size:12px}.int-stage-count span{font-size:15px;font-weight:750;font-variant-numeric:tabular-nums;color:#303d30}
 .int-paper{grid-column:2;grid-row:2;align-self:stretch;min-height:0;overflow:auto;overscroll-behavior:contain;background:#fffef9;padding:clamp(24px,4vw,62px);border-left:1px solid #dfe1d7;display:flex;flex-direction:column;justify-content:center}
