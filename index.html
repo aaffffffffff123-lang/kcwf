@@ -433,6 +433,11 @@ html:not(:lang(ko)) #cutsub{word-break:normal;overflow-wrap:break-word}
  html:not(:lang(ko)) .int-head,.int-head-actions{flex-wrap:wrap}
  html:not(:lang(ko)) #candidate-private,html:not(:lang(ko)) #candidate-reject{line-height:1.15}
 }
+@supports not (inset: 0) {
+  #gl, #lens, #hud, #pops, .ov, #exarrows, #exfade {
+    top: 0; right: 0; bottom: 0; left: 0;
+  }
+}
 </style>
 </head>
 <body>
